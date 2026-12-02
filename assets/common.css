@@ -1,0 +1,30 @@
+/* Shared structure for the essay reader and image viewer. Each draft sets the variables. */
+:root{--rd-bg:#fff;--rd-ink:#111;--rd-muted:#777;--rd-accent:#e33;--rd-title:system-ui;--rd-body:Georgia,serif;--rd-line:rgba(0,0,0,.14)}
+.rd{position:fixed;inset:0;z-index:200;background:var(--rd-bg);color:var(--rd-ink);overflow-y:auto;overscroll-behavior:contain;transform:translateY(100%);visibility:hidden;transition:transform .8s cubic-bezier(.22,1,.36,1),visibility .8s}
+.rd.open{transform:none;visibility:visible}
+.rd__bar{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;padding:14px clamp(18px,3vw,44px);background:var(--rd-bg);border-bottom:1px solid var(--rd-line);font:400 13px/1 var(--sans,system-ui);z-index:2}
+.rd__bar button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.rd__p{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:var(--rd-accent)}
+.rd__a{max-width:700px;margin:0 auto;padding:clamp(44px,7vw,100px) clamp(18px,3vw,44px) 120px}
+.rd__meta{display:flex;gap:16px;flex-wrap:wrap;color:var(--rd-muted);font:13px/1.4 var(--sans,system-ui)}
+.rd__a h1{font-family:var(--rd-title);font-size:clamp(32px,4.6vw,58px);line-height:1;letter-spacing:-.03em;margin:14px 0 30px;font-weight:var(--rd-title-w,600)}
+.rd__cover{max-width:380px;margin:0 0 36px}
+.rd__cover img{width:100%;display:block}
+.rd__body{font-family:var(--rd-body);font-size:clamp(18px,1.35vw,20px);line-height:1.68}
+.rd__body p{margin:0 0 1.1em}
+.rd__body a{color:inherit;text-decoration:underline;text-decoration-color:var(--rd-accent);text-underline-offset:3px}
+.rd__body blockquote{margin:1.5em 0;padding-left:1em;border-left:2px solid var(--rd-accent);font-style:italic;font-size:1.15em}
+.rd__next{margin-top:60px;border:0;border-top:1px solid var(--rd-line);padding:22px 0 0;background:none;color:inherit;text-align:left;width:100%;cursor:pointer;font:inherit}
+.rd__next span{display:block;font:13px var(--sans,system-ui);color:var(--rd-muted)}
+.rd__next b{display:block;font-family:var(--rd-title);font-size:clamp(24px,3vw,38px);line-height:1.05;margin-top:8px;letter-spacing:-.02em}
+.lbx{position:fixed;inset:0;z-index:210;background:rgba(10,10,10,.95);color:#eee;display:flex;flex-direction:column;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s;font:14px/1.4 var(--sans,system-ui)}
+.lbx.open{opacity:1;visibility:visible}
+.lbx button{font:inherit;color:inherit;background:none;border:1px solid rgba(255,255,255,.3);border-radius:99px;padding:8px 16px;cursor:pointer}
+.lbx button:hover{background:#fff;color:#111}
+.lbx__top{display:flex;justify-content:space-between;align-items:center;padding:14px clamp(18px,3vw,44px);font-size:13px}
+.lbx__stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:0 clamp(18px,3vw,44px)}
+.lbx__stage img{max-width:100%;max-height:100%;object-fit:contain}
+.lbx__bot{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px clamp(18px,3vw,44px) 20px}
+.lbx__bot span{display:block;color:#999;font-size:13px;margin-top:3px}
+.lbx__nav{display:flex;gap:8px}
+.reduced *{animation:none!important;transition:none!important}
